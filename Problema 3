@@ -1,0 +1,45 @@
+# --------------------------------------------------
+# Fase 5 - Evaluación Final POA
+# Problema 3 - Control de Inventario
+# Autor: Fabian Rodriguez Gongora
+# --------------------------------------------------
+
+# Matriz de inventario
+inventario = [
+    ["A001", "Tornillos", 50, 80],
+    ["A002", "Tuercas", 120, 100],
+    ["A003", "Arandelas", 30, 60],
+    ["A004", "Rodamientos", 15, 40],
+    ["A005", "Pernos", 75, 75]
+]
+
+# Función para calcular la cantidad a pedir
+def calcular_pedido(stock_actual, stock_minimo):
+
+    if stock_actual < stock_minimo:
+        return stock_minimo - stock_actual
+
+    return 0
+
+
+print("========================================")
+print("CONTROL DE REABASTECIMIENTO DE INVENTARIO")
+print("========================================")
+
+# Recorrido de la matriz
+for articulo in inventario:
+
+    codigo = articulo[0]
+    nombre = articulo[1]
+    stock_actual = articulo[2]
+    stock_minimo = articulo[3]
+
+    cantidad_pedir = calcular_pedido(
+        stock_actual,
+        stock_minimo
+    )
+
+    print(
+        f"Articulo: {nombre} | "
+        f"Cantidad a solicitar: {cantidad_pedir}"
+    )
